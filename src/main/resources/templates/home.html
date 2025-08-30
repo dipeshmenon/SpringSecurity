@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Library Home</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<h1>Welcome to the Library</h1>
+
+<p th:if="${username != null}">
+    Logged in as: <strong th:text="${username}">User</strong>
+</p>
+<p th:if="${username == null}">
+    You are browsing as <strong>Guest</strong>
+</p>
+
+<nav>
+    <a th:href="@{/}">Home</a> |
+    <a th:href="@{/about}">About</a> |
+    <a th:href="@{/books/public}">Public Catalog</a> |
+    <a th:href="@{/profile}" th:if="${username != null}">Profile</a> |
+    <a th:href="@{/logout}" th:if="${username != null}">Logout</a>
+    <a th:href="@{/login}" th:if="${username == null}">Login</a>
+</nav>
+</body>
+</html>
